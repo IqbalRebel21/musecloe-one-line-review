@@ -15,6 +15,8 @@ if (REVIEW.length < 1 || REVIEW.length > 200) {
   throw new Error(`review must be 1-200 characters, got ${REVIEW.length}`);
 }
 if (!REVIEW.trim()) throw new Error('review must not be only whitespace');
+// One line only: a stray newline would break the gate's single-line read.
+if (REVIEW.includes('\n')) throw new Error('review must be a single line');
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(outDir, { recursive: true });
